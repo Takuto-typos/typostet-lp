@@ -65,9 +65,9 @@ test('names that look like links are refused; back names are stored in capitals'
 });
 
 test('mail HTML only links our own site, never text a visitor typed', () => {
-  const out = textToHtml('テスト https://evil.example/x さん\nhttps://typostet.com/pay/abc');
+  const out = textToHtml('テスト https://evil.example/x さん\nhttps://typos.jp/pay/abc');
   assert.ok(!out.includes('href="https://evil.example'));
-  assert.ok(out.includes('href="https://typostet.com/pay/abc"'));
+  assert.ok(out.includes('href="https://typos.jp/pay/abc"'));
 });
 
 test('a free slot while paying: the newcomer is invited straight away, no "waitlist" mail', async () => {

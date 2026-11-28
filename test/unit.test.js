@@ -110,7 +110,7 @@ test('util: tokens, escaping, time formatting, safeEqual', async () => {
 });
 
 test('mail copy: no exclamation marks / emoji, required facts present', () => {
-  const env = { SITE_URL: 'https://typostet.com' };
+  const env = { SITE_URL: 'https://typos.jp' };
   const s = { id: 1, token: 'tok_abcdefghijklmnopqrstuvwx', email: 'a@example.com', name: 'A', size: 'M', number: 7, sleeve: 'long', back_name: 'TIG', position: 3, state: 'reserved', invited_at: 1792000000 };
   const mails = [
     receiptMail(env, drop, s),
@@ -124,7 +124,7 @@ test('mail copy: no exclamation marks / emoji, required facts present', () => {
     assert.match(m.html, /^<!doctype html>/);
   }
   assert.match(mails[0].text, /20 枚だけ作ります。再販はしません。/);
-  assert.match(mails[2].text, /https:\/\/typostet\.com\/pay\/tok_abcdefghijklmnopqrstuvwx/);
+  assert.match(mails[2].text, /https:\/\/typos\.jp\/pay\/tok_abcdefghijklmnopqrstuvwx/);
   assert.match(mails[2].text, /¥10,800\(税込\)\+ 送料 ¥600 = ¥11,400/);
   assert.match(mails[3].text, /お金は一切いただいていません/);
 });

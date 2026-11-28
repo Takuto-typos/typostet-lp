@@ -247,7 +247,7 @@ export function paidMail(env, drop, s) {
 // ---------------------------------------------------------------------------
 export const SENDER_NAME = 'TYP0stet(株式会社 Remoi)';
 export const SENDER_ADDRESS = '〒115-0045 東京都北区赤羽 1-59-8 日ノ出ビル 4F';
-export const CONTACT_EMAIL = 'info@typostet.com';
+export const CONTACT_EMAIL = 'info@typos.jp';
 
 export function unsubscribeUrl(env, sub) {
   return `${siteUrl(env)}/unsubscribe/${sub.token}`;

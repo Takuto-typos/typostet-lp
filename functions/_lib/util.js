@@ -94,7 +94,7 @@ export function yen(n) {
 }
 
 export function siteUrl(env) {
-  return String(env.SITE_URL || 'https://typostet.com').replace(/\/+$/, '');
+  return String(env.SITE_URL || 'https://typos.jp').replace(/\/+$/, '');
 }
 
 export function isValidDropId(id) {

@@ -33,7 +33,7 @@ test('subscribe: new address gets a confirmation mail and is active only after t
   const m = listMails();
   assert.equal(m.length, 1);
   assert.deepEqual(m[0].to, ['taro@example.com']);
-  assert.equal(m[0].reply_to, 'info@typostet.com');
+  assert.equal(m[0].reply_to, 'info@typos.jp');
   assert.match(m[0].subject, /新着のお知らせの登録確認/);
   assert.ok(m[0].text.includes(`https://typostet.test/news/${rows[0].token}`));
 
@@ -288,26 +288,26 @@ test('/admin: subscribers section, notify form for open drops, CSV', async () =>
 });
 
 test('list mail copy: unsubscribe link, sender, address, contact; no "!" or emoji', () => {
-  const env = { SITE_URL: 'https://typostet.com/' };
+  const env = { SITE_URL: 'https://typos.jp/' };
   const s = { id: 7, email: 'a@example.com', token: 'T'.repeat(32), created_at: T0, unsubscribed_at: null };
   const drop = { id: 'uni-01', name: 'ユニ。 INK BLACK', cap: 30, deadline: 1796050799 };
   const c = newsConfirmMail(env, s, T0);
-  assert.ok(c.text.includes(`https://typostet.com/news/${'T'.repeat(32)}`));
+  assert.ok(c.text.includes(`https://typos.jp/news/${'T'.repeat(32)}`));
   assert.ok(!/[!！]/.test(`${c.subject}\n${c.text}`));
   for (const m of [dropAnnounceMail(env, drop, s)]) {
     const all = `${m.subject}\n${m.text}`;
-    assert.ok(m.text.includes(`https://typostet.com/unsubscribe/${'T'.repeat(32)}`));
+    assert.ok(m.text.includes(`https://typos.jp/unsubscribe/${'T'.repeat(32)}`));
     assert.ok(m.text.includes('TYP0stet(株式会社 Remoi)'));
     assert.ok(m.text.includes('〒115-0045 東京都北区赤羽 1-59-8 日ノ出ビル 4F'));
-    assert.ok(m.text.includes('info@typostet.com'));
+    assert.ok(m.text.includes('info@typos.jp'));
     assert.ok(!/[!！]/.test(all), 'no exclamation marks');
     assert.ok(!/\p{Extended_Pictographic}/u.test(all), 'no emoji');
-    assert.equal(m.headers['List-Unsubscribe'], `<https://typostet.com/unsubscribe/${'T'.repeat(32)}>`);
-    assert.ok(m.html.includes(`href="https://typostet.com/unsubscribe/${'T'.repeat(32)}"`));
+    assert.equal(m.headers['List-Unsubscribe'], `<https://typos.jp/unsubscribe/${'T'.repeat(32)}>`);
+    assert.ok(m.html.includes(`href="https://typos.jp/unsubscribe/${'T'.repeat(32)}"`));
   }
   const a = dropAnnounceMail(env, drop, s);
   assert.match(a.text, /世界に30着だけ。再販はしません。/);
   assert.match(a.text, /締め切り: 2026年11月30日 23:59/);
-  assert.match(a.text, /https:\/\/typostet\.com\/drop02#join/);
+  assert.match(a.text, /https:\/\/typos\.jp\/drop02#join/);
   assert.match(a.subject, /ユニ。 INK BLACK/);
 });

@@ -8,7 +8,7 @@ import { escapeHtml, html, isValidToken, nowSec } from '../_lib/util.js';
 
 function notFound() {
   return html(
-    messagePage({ title: 'このリンクは使えません', lines: ['リンクが途中で切れていないか確かめてください。わからない場合は info@typostet.com までご連絡ください。'] }),
+    messagePage({ title: 'このリンクは使えません', lines: ['リンクが途中で切れていないか確かめてください。わからない場合は info@typos.jp までご連絡ください。'] }),
     404,
   );
 }
