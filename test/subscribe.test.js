@@ -186,7 +186,7 @@ test('notify: sends once per subscriber per drop, skips unsubscribed, uses batch
   assert.deepEqual(m.map((x) => x.to[0]).sort(), ['n1@example.com', 'n3@example.com']);
   assert.match(m[0].subject, /新しいデザインが出ました/);
   assert.match(m[0].text, /世界に20着だけ。再販はしません。/);
-  assert.match(m[0].text, /https:\/\/typostet\.test\/#join/);
+  assert.match(m[0].text, /https:\/\/typostet\.test\/drop02#join/);
   assert.equal(m[0].headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
   const notices = (await h.env.DB.prepare('SELECT * FROM drop_notices ORDER BY subscriber_id').all()).results;
   assert.deepEqual(notices.map((n) => [n.drop_id, n.subscriber_id]), [['uni-01', rows[0].id], ['uni-01', rows[2].id]]);
@@ -308,6 +308,6 @@ test('list mail copy: unsubscribe link, sender, address, contact; no "!" or emoj
   const a = dropAnnounceMail(env, drop, s);
   assert.match(a.text, /世界に30着だけ。再販はしません。/);
   assert.match(a.text, /締め切り: 2026年11月30日 23:59/);
-  assert.match(a.text, /https:\/\/typostet\.com\/#join/);
+  assert.match(a.text, /https:\/\/typostet\.com\/drop02#join/);
   assert.match(a.subject, /ユニ。 INK BLACK/);
 });

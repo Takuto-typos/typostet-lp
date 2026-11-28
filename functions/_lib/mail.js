@@ -315,7 +315,7 @@ export function dropAnnounceMail(env, drop, sub) {
       `締め切り: ${formatJst(drop.deadline)}`,
       '',
       '申込みはこちらから。',
-      `${siteUrl(env)}/#join`,
+      `${siteUrl(env)}/drop02#join`,
     ],
     `announce-${drop.id}-${sub.id}`,
   );
