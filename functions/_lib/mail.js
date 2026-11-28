@@ -4,7 +4,7 @@
 import { calcPrice, describeChoice } from './pricing.js';
 import { escapeHtml, formatJst, maskEmail, PAY_WINDOW, sha256Hex, siteUrl, yen } from './util.js';
 
-export const FROM = 'TYP0stet <hello@typostet.com>';
+export const FROM = 'TYP0S <hello@typos.jp>';
 const RESEND_URL = 'https://api.resend.com';
 
 function footer(env) {
