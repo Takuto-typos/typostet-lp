@@ -1,4 +1,4 @@
-# TYP0stet robots policy
+# TYP0S robots policy
 # Allow major search and AI crawlers; surface sitemap and llms.txt.
 
 User-agent: *
@@ -47,4 +47,4 @@ Allow: /
 User-agent: Meta-ExternalAgent
 Allow: /
 
-Sitemap: https://typostet.com/sitemap.xml
+Sitemap: https://typos.jp/sitemap.xml

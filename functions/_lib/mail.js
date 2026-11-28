@@ -26,7 +26,7 @@ function payLink(env, s) {
 }
 
 // Only our own links become clickable (never text a visitor typed, e.g. a name).
-const OWN_LINK_RE = /(https?:\/\/(?:typostet\.com|typostet\.test|localhost(?::\d+)?)(?:\/[^\s<]*)?)/g;
+const OWN_LINK_RE = /(https?:\/\/(?:typos\.jp|typostet\.com|typostet\.test|localhost(?::\d+)?)(?:\/[^\s<]*)?)/g;
 
 /** Plain text -> minimal HTML (escaped, line breaks, our own links clickable). */
 export function textToHtml(text) {
