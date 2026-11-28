@@ -9,7 +9,16 @@ const BLOCK = [
 ];
 const ALLOW = new Set(['/llms.txt']);
 
+// 2026-11-29 本拠地を typos.jp に移した。旧ドメインに来た人は同じページの typos.jp へ送る(期限 2027-06-02 まで)。
+const OLD_HOSTS = new Set(['typostet.com', 'www.typostet.com', 'www.typos.jp']);
+
 export const onRequest = async ({ request, next, env }) => {
+  const url = new URL(request.url);
+  // /api/ はそのまま通す(Stripe の通知など、送り先が旧ドメインのままの POST を転送で落とさないため)
+  if (OLD_HOSTS.has(url.hostname) && !url.pathname.startsWith('/api/')) {
+    url.hostname = 'typos.jp';
+    return Response.redirect(url.toString(), 301);
+  }
   // Decode %XX first: the asset server decodes paths too, so /%5Fstripe... must be checked as /_stripe...
   let path;
   try {
